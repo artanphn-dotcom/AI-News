@@ -59,7 +59,7 @@ rm -rf "$ROOT_DIR/data/raw/install-check"
 log "Installing hourly cron entry for $TARGET_USER"
 CRON_LINE="0 * * * * cd $ROOT_DIR && $ROOT_DIR/scripts/main.sh >> $ROOT_DIR/logs/cron.log 2>&1"
 run_target bash -c "
-  crontab -l 2>/dev/null | grep -Fv 'cyber-threat-intelligence/scripts/main.sh' || true
+  crontab -l 2>/dev/null | grep -Fv '$ROOT_DIR/scripts/main.sh' | grep -Fv 'cyber-threat-intelligence/scripts/main.sh' || true
   echo '$CRON_LINE'
 " | run_target crontab -
 log "Cron entry installed"
